@@ -14,7 +14,8 @@ import {
   Shield,
   LogOut,
   Building,
-  TrendingUp
+  TrendingUp,
+  Mic
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -69,6 +70,10 @@ const Sidebar = () => {
             <NavLink to="/student/skill-gap" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               <TrendingUp size={18} />
               <span>Skill-Gap Analysis</span>
+            </NavLink>
+            <NavLink to="/student/interview-prep" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              <Mic size={18} />
+              <span>Interview Preparation</span>
             </NavLink>
             <NavLink to="/student/applications" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               <Layers size={18} />

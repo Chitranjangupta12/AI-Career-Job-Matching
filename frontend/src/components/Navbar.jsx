@@ -42,7 +42,12 @@ const Navbar = () => {
           </Link>
 
           {isAuthenticated ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+              {isStudent && (
+                <Link to="/student/interview-prep" className={`nav-link ${location.pathname.startsWith('/student/interview-prep') ? 'active' : ''}`}>
+                  Interview Prep
+                </Link>
+              )}
               <Link to={getDashboardLink()} className="btn btn-secondary btn-sm">
                 Dashboard
               </Link>

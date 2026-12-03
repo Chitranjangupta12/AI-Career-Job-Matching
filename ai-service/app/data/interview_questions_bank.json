@@ -1,0 +1,610 @@
+[
+  {
+    "role": "Full Stack Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "HTTP & REST APIs",
+    "question_text": "What is the difference between PUT and PATCH HTTP methods, and when would you use each in a REST API?",
+    "expected_answer": "PUT replaces an entire existing resource at the target URI and is idempotent, meaning repeating the same PUT request produces the same state. PATCH applies a partial modification to a resource by sending only the fields that need updating. Use PUT when updating the complete resource payload and PATCH for partial field updates such as toggling a status or updating a single profile field.",
+    "key_points": ["full replacement", "partial update", "idempotency", "payload size", "REST semantics"],
+    "explanation": "Interviewers test whether you design predictable RESTful endpoints and understand idempotency.",
+    "follow_up_questions": [
+      "Is PATCH guaranteed to be idempotent, and how can you make it idempotent?",
+      "Which HTTP status codes would you return for a successful PUT or PATCH?"
+    ]
+  },
+  {
+    "role": "Full Stack Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "company_tag": "Amazon",
+    "topic": "JWT & Authentication",
+    "question_text": "How does JWT authentication work end-to-end, and what are the security trade-offs between storing JWTs in localStorage versus HttpOnly cookies?",
+    "expected_answer": "In JWT authentication, the server verifies user credentials, signs a token containing claims (header, payload, signature) using a secret or private key, and returns it to the client. Subsequent requests include the token, which the server verifies statelessly. Storing JWTs in localStorage makes them vulnerable to XSS attacks because JavaScript can read them, whereas HttpOnly cookies cannot be read by JavaScript (mitigating XSS) but require CSRF protection such as SameSite attributes or anti-CSRF tokens.",
+    "key_points": ["header payload signature", "stateless verification", "XSS vulnerability", "HttpOnly cookies", "CSRF protection", "token expiration"],
+    "explanation": "Full stack engineers must secure sessions against both XSS and CSRF rather than blindly picking a storage mechanism.",
+    "follow_up_questions": [
+      "How would you handle immediate token revocation or logout with stateless JWTs?",
+      "Why should sensitive data never be stored inside the JWT payload?"
+    ]
+  },
+  {
+    "role": "Full Stack Developer",
+    "prep_track": "Technical",
+    "category": "Database & SQL",
+    "difficulty": "Intermediate",
+    "company_tag": "Microsoft",
+    "topic": "SQL",
+    "question_text": "What are database transactions and ACID properties, and when should you use a transaction in a Node.js and PostgreSQL backend?",
+    "expected_answer": "A database transaction groups multiple SQL operations into a single atomic unit of work using BEGIN, COMMIT, and ROLLBACK. ACID stands for Atomicity (all or nothing), Consistency (valid state transitions respecting constraints), Isolation (concurrent transactions do not corrupt each other), and Durability (committed changes survive crashes). In Node.js/PostgreSQL, use transactions whenever multiple writes must succeed together, such as inserting a user row and their role profile or transferring funds.",
+    "key_points": ["Atomicity", "Consistency", "Isolation", "Durability", "BEGIN COMMIT ROLLBACK", "multi-table writes"],
+    "explanation": "Prevents partial writes and orphaned records during failures.",
+    "follow_up_questions": [
+      "What happens if you use pool.query instead of a single checked-out client for BEGIN/COMMIT in node-postgres?",
+      "Explain the difference between READ COMMITTED and SERIALIZABLE isolation levels."
+    ]
+  },
+  {
+    "role": "Full Stack Developer",
+    "prep_track": "Coding",
+    "category": "Programming & Coding",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "JavaScript",
+    "question_text": "Implement and explain a debounce function in JavaScript, and describe a real UI scenario where you would use it instead of throttling.",
+    "expected_answer": "Debouncing delays invoking a function until a specified wait time has elapsed since the last time it was invoked. Internally it uses a closure over a timer ID, calling clearTimeout on each new trigger and scheduling a new setTimeout. Debouncing is ideal for search-as-you-type API calls where you only want to query the backend after the user pauses typing, whereas throttling limits execution to at most once every N milliseconds (better for scroll or resize listeners).",
+    "key_points": ["closure", "clearTimeout", "setTimeout", "wait delay", "search input use case", "debounce vs throttle"],
+    "explanation": "Tests closure mastery, event loop timing, and frontend performance optimization.",
+    "follow_up_questions": [
+      "How would you preserve the 'this' context and arguments when invoking the debounced callback?",
+      "How do you cancel a pending debounced call on React component unmount?"
+    ]
+  },
+  {
+    "role": "Full Stack Developer",
+    "prep_track": "Technical",
+    "category": "Project-Based",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "React & Node.js Architecture",
+    "question_text": "Walk through a full-stack project you built. How did you structure authentication, API error handling, and database queries, and what bottleneck did you solve?",
+    "expected_answer": "A strong answer clearly states the system architecture (frontend, API layer, database), explains concrete implementation details such as JWT middleware, centralized Express error handling, parameterized SQL queries to prevent SQL injection, and describes a measurable bottleneck such as slow queries fixed with indexing or N+1 elimination.",
+    "key_points": ["architecture overview", "authentication flow", "parameterized queries", "error handling", "performance bottleneck", "measurable outcome"],
+    "explanation": "Evaluates real-world engineering ownership and ability to justify architectural decisions.",
+    "follow_up_questions": [
+      "If traffic grew 10x tomorrow, which component of your project would fail first and how would you scale it?",
+      "What trade-offs did you make when choosing your database schema?"
+    ]
+  },
+  {
+    "role": "Full Stack Developer",
+    "prep_track": "Technical",
+    "category": "Scenario-Based",
+    "difficulty": "Advanced",
+    "company_tag": "Google",
+    "topic": "System Design",
+    "question_text": "Your production web app suddenly slows down during peak traffic, and PostgreSQL CPU spikes to 95%. How do you diagnose and resolve the issue step by step?",
+    "expected_answer": "First inspect active and slow queries using pg_stat_activity and pg_stat_statements to identify expensive sequential scans, lock contention, or missing indexes. Run EXPLAIN ANALYZE on top offending queries, add targeted indexes (CONCURRENTLY in production) or rewrite N+1 queries, inspect connection pool exhaustion (use PgBouncer or tune max pool size), and offload read-heavy/repeated queries with Redis caching or read replicas.",
+    "key_points": ["pg_stat_activity", "EXPLAIN ANALYZE", "missing indexes", "connection pooling", "N+1 queries", "caching"],
+    "explanation": "Tests production debugging discipline rather than guessing.",
+    "follow_up_questions": [
+      "Why should you use CREATE INDEX CONCURRENTLY on a busy production table?",
+      "How do you handle cache invalidation when adding Redis in front of PostgreSQL?"
+    ]
+  },
+  {
+    "role": "Frontend Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "React",
+    "question_text": "What is the difference between state and props in React, and why should state never be mutated directly?",
+    "expected_answer": "Props are read-only inputs passed from a parent component to a child component, whereas state is mutable data managed locally within a component. State should never be mutated directly because React relies on immutable state updates (via setState or useState setter) using shallow reference comparison (Object.is) to detect changes and trigger re-renders; direct mutation can skip re-renders and introduce subtle UI bugs.",
+    "key_points": ["read-only props", "local mutable state", "immutable updates", "reference comparison", "re-render trigger"],
+    "explanation": "Core React mental model check.",
+    "follow_up_questions": [
+      "How do you safely update a nested object or array inside useState?",
+      "What happens if you use array index as a React list key when items are reordered?"
+    ]
+  },
+  {
+    "role": "Frontend Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "company_tag": "Microsoft",
+    "topic": "React Hooks & Performance",
+    "question_text": "Explain how useEffect works with its dependency array, cleanup functions, and common pitfalls that cause infinite re-render loops.",
+    "expected_answer": "useEffect runs side effects after React commits DOM updates. An empty dependency array runs once on mount, omitted array runs after every render, and specified dependencies run when any dependency changes by Object.is comparison. Returning a cleanup function prevents memory leaks by clearing timers, subscriptions, or aborting fetch requests before the next effect or unmount. Infinite loops happen when an effect updates state that is also in its dependency array, or depends on an un-memoized object/function recreated each render.",
+    "key_points": ["dependency array", "cleanup function", "memory leaks", "AbortController", "infinite loop cause", "referential equality"],
+    "explanation": "Evaluates practical mastery of React lifecycle and effect cleanup.",
+    "follow_up_questions": [
+      "When would you use useCallback or useMemo alongside useEffect?",
+      "How do you avoid race conditions when fetching data inside useEffect?"
+    ]
+  },
+  {
+    "role": "Frontend Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "company_tag": "Google",
+    "topic": "Browser Performance",
+    "question_text": "Describe the Critical Rendering Path and specific techniques you use to optimize Core Web Vitals (LCP, INP, CLS) in a React SPA.",
+    "expected_answer": "The Critical Rendering Path covers HTML parsing to DOM, CSS parsing to CSSOM, constructing the Render Tree, Layout, and Paint/Composite. To optimize LCP, preload hero assets, compress images (WebP/AVIF), and split bundles with React.lazy/code splitting. To reduce INP, avoid blocking the main thread with heavy synchronous JS, use virtualization for long lists, and use React concurrent transitions. To minimize CLS, reserve explicit width/height dimensions for images, embeds, and skeletons.",
+    "key_points": ["DOM and CSSOM", "Render Tree Layout Paint", "LCP code splitting", "INP main thread", "CLS reserved dimensions", "list virtualization"],
+    "explanation": "Separates framework users from engineers who understand how browsers actually render.",
+    "follow_up_questions": [
+      "Why do CSS transforms perform better in animations than animating top/left or width/height?",
+      "How does Vite tree-shaking reduce initial bundle size?"
+    ]
+  },
+  {
+    "role": "Frontend Developer",
+    "prep_track": "Coding",
+    "category": "Programming & Coding",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "JavaScript",
+    "question_text": "Explain the JavaScript Event Loop, microtask queue, and macrotask queue, and trace the execution order of setTimeout(..., 0) versus Promise.resolve().then(...).",
+    "expected_answer": "JavaScript executes synchronous code on the call stack first. Asynchronous callbacks are placed in either the microtask queue (Promise callbacks, queueMicrotask, MutationObserver) or the macrotask/task queue (setTimeout, setInterval, DOM events). After the call stack empties, the Event Loop drains the entire microtask queue before taking the next macrotask. Therefore, synchronous logs run first, followed by Promise.then microtasks, and finally setTimeout(..., 0) macrotasks.",
+    "key_points": ["call stack", "microtask queue", "macrotask queue", "Promise priority", "setTimeout order"],
+    "explanation": "Essential async JavaScript debugging foundation.",
+    "follow_up_questions": [
+      "What happens if a microtask recursively schedules another microtask indefinitely?",
+      "How does async/await relate to Promises and the microtask queue?"
+    ]
+  },
+  {
+    "role": "Frontend Developer",
+    "prep_track": "Technical",
+    "category": "Scenario-Based",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "Accessibility & UX",
+    "question_text": "How would you design an accessible, keyboard-navigable modal dialog in React without third-party UI libraries?",
+    "expected_answer": "Use role='dialog' and aria-modal='true' with aria-labelledby pointing to the modal title. Move focus into the modal on open, trap Tab/Shift+Tab focus inside focusable elements within the modal, close on Escape key or backdrop click, prevent background scrolling, and restore focus to the trigger element when the modal closes.",
+    "key_points": ["ARIA attributes", "focus trap", "Escape key handler", "restore focus", "aria-modal"],
+    "explanation": "Checks production UI quality and web accessibility (WCAG) awareness.",
+    "follow_up_questions": [
+      "Why should you render modals via a React Portal?",
+      "How do screen readers interact with background content if aria-hidden or inert is missing?"
+    ]
+  },
+  {
+    "role": "Backend Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Node.js & Express",
+    "question_text": "What is middleware in Express.js, and how does error-handling middleware differ from standard middleware?",
+    "expected_answer": "Middleware functions in Express have access to the request (req), response (res), and next function in the request-response cycle. They can execute code, modify req/res, terminate the cycle, or call next() to pass control. Error-handling middleware takes four arguments (err, req, res, next) instead of three and is registered last so Express routes errors passed to next(err) directly to it.",
+    "key_points": ["req res next", "request-response pipeline", "four arguments err req res next", "next(err)", "centralized error handling"],
+    "explanation": "Foundational Express.js architecture concept.",
+    "follow_up_questions": [
+      "Why do unhandled rejections inside async route handlers need try/catch or Express 5?",
+      "In what order should CORS, body parsing, authentication, and error middleware be mounted?"
+    ]
+  },
+  {
+    "role": "Backend Developer",
+    "prep_track": "Technical",
+    "category": "Database & SQL",
+    "difficulty": "Intermediate",
+    "company_tag": "Amazon",
+    "topic": "SQL",
+    "question_text": "How do B-Tree indexes speed up PostgreSQL queries, when can an index hurt performance, and what is a composite index leftmost prefix rule?",
+    "expected_answer": "A B-Tree index stores sorted key pointers in a balanced tree structure allowing O(log N) lookups instead of O(N) sequential table scans. Indexes slow down INSERT, UPDATE, and DELETE operations because every index must be maintained on writes, and consume extra disk/RAM. In a composite index on (colA, colB), PostgreSQL can efficiently use it for queries filtering on colA alone or (colA, colB), but generally not efficiently for colB alone without colA.",
+    "key_points": ["O(log N) lookup", "sequential scan", "write overhead", "storage cost", "composite index ordering"],
+    "explanation": "Tests practical database optimization skills.",
+    "follow_up_questions": [
+      "What is a covering index (INCLUDE) in PostgreSQL?",
+      "When would you choose a GIN index over a B-Tree index?"
+    ]
+  },
+  {
+    "role": "Backend Developer",
+    "prep_track": "Technical",
+    "category": "Scenario-Based",
+    "difficulty": "Advanced",
+    "company_tag": "Amazon",
+    "topic": "Scalability & Rate Limiting",
+    "question_text": "Design a rate limiter for a public REST API deployed across multiple backend server instances.",
+    "expected_answer": "Because multiple stateless instances cannot share in-memory counters, use a centralized fast store like Redis. Implement an algorithm such as Sliding Window Log, Sliding Window Counter, or Token Bucket using atomic Redis operations (Lua scripts or INCR + EXPIRE pipelines) keyed by user ID, API key, or IP. Return HTTP 429 Too Many Requests with Retry-After and X-RateLimit-* headers, and define fail-open vs fail-closed behavior if Redis is unreachable.",
+    "key_points": ["distributed state", "Redis", "Token Bucket or Sliding Window", "atomic Lua script", "HTTP 429", "Retry-After header"],
+    "explanation": "Classic backend system design and distributed systems question.",
+    "follow_up_questions": [
+      "Compare Fixed Window Counter vs Token Bucket under burst traffic.",
+      "How do you prevent race conditions when reading and incrementing counters?"
+    ]
+  },
+  {
+    "role": "Backend Developer",
+    "prep_track": "Technical",
+    "category": "Database & SQL",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "SQL",
+    "question_text": "Explain the difference between INNER JOIN, LEFT JOIN, and the difference between WHERE and HAVING clauses in SQL.",
+    "expected_answer": "INNER JOIN returns only rows that have matching keys in both tables, while LEFT JOIN returns all rows from the left table and matching rows from the right table (or NULL if no match). WHERE filters individual rows before grouping/aggregation occurs, whereas HAVING filters aggregated groups after GROUP BY has been computed.",
+    "key_points": ["matching rows", "NULL for unmatched", "pre-aggregation WHERE", "post-aggregation HAVING", "GROUP BY"],
+    "explanation": "Essential relational query semantics.",
+    "follow_up_questions": [
+      "What happens if you put a filter condition on the right table inside WHERE instead of ON when using a LEFT JOIN?",
+      "Write a query to find departments with more than 5 employees."
+    ]
+  },
+  {
+    "role": "Java Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Core Java & OOP",
+    "question_text": "What is the contract between equals() and hashCode() in Java, and what goes wrong in a HashMap if you override equals() without hashCode()?",
+    "expected_answer": "If two objects are equal according to equals(), they must return the exact same integer from hashCode(). HashMap uses hashCode() first to locate the bucket and equals() to compare keys inside that bucket. If you override equals() without hashCode(), two logically equal objects may hash to different buckets, causing HashMap.get() to return null and HashSet to allow duplicate logical entries.",
+    "key_points": ["equal objects same hashCode", "bucket lookup", "HashMap failure", "HashSet duplicates"],
+    "explanation": "Tests core Java Collections internals.",
+    "follow_up_questions": [
+      "Why is String a good HashMap key in Java?",
+      "How did Java 8 improve HashMap worst-case lookup performance during hash collisions?"
+    ]
+  },
+  {
+    "role": "Java Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "company_tag": "TCS / Infosys",
+    "topic": "Spring Boot",
+    "question_text": "How does Dependency Injection work in Spring Boot, and why is constructor injection preferred over field injection (@Autowired on fields)?",
+    "expected_answer": "Spring's IoC container creates beans and injects their dependencies at runtime instead of classes instantiating dependencies directly. Constructor injection is preferred because it makes required dependencies explicit and immutable (final fields), prevents NullPointerException outside the Spring container, simplifies unit testing by passing mock dependencies directly into the constructor, and catches circular dependencies immediately at startup.",
+    "key_points": ["IoC container", "constructor injection", "immutability final", "unit testability", "circular dependency detection"],
+    "explanation": "Standard enterprise Java / Spring Boot best practice.",
+    "follow_up_questions": [
+      "What is the difference between @Component, @Service, and @Repository annotations?",
+      "How does Spring handle @Transactional proxy behavior when a method calls another method in the same class?"
+    ]
+  },
+  {
+    "role": "Java Developer",
+    "prep_track": "Coding",
+    "category": "Programming & Coding",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "Java Streams & Concurrency",
+    "question_text": "Explain the difference between ConcurrentHashMap and Collections.synchronizedMap in Java, and why ConcurrentHashMap performs better under multi-threaded load.",
+    "expected_answer": "Collections.synchronizedMap wraps every method in a single coarse-grained lock over the entire map, blocking all concurrent readers and writers. ConcurrentHashMap uses fine-grained bucket-level synchronization (CAS operations and synchronized locks on individual bin heads in Java 8+) and lock-free reads via volatile references, enabling high concurrent throughput without throwing ConcurrentModificationException during iteration.",
+    "key_points": ["coarse-grained lock", "bucket-level locking", "CAS compare-and-swap", "lock-free reads", "ConcurrentModificationException"],
+    "explanation": "Assesses Java concurrency and thread-safe data structure knowledge.",
+    "follow_up_questions": [
+      "Why does ConcurrentHashMap disallow null keys and null values?",
+      "When would you use CompletableFuture instead of a raw Thread?"
+    ]
+  },
+  {
+    "role": "Python Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Python Core",
+    "question_text": "What is the difference between a list and a tuple in Python, and how do mutable default arguments behave in Python functions?",
+    "expected_answer": "Lists are mutable dynamic arrays (allowing append, remove, item assignment), while tuples are immutable sequences (faster, hashable if all elements are hashable, usable as dictionary keys). Mutable default arguments (like def f(items=[])) are evaluated once at function definition time rather than on each call, causing state to leak across calls; the standard pattern is defaulting to None and initializing inside the function body.",
+    "key_points": ["mutable vs immutable", "hashability dict keys", "definition-time evaluation", "default None pattern"],
+    "explanation": "Classic Python fundamentals and gotcha question.",
+    "follow_up_questions": [
+      "How do Python generators and yield reduce memory consumption on large datasets?",
+      "What is the difference between == and 'is' in Python?"
+    ]
+  },
+  {
+    "role": "Python Developer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "Python Concurrency & FastAPI",
+    "question_text": "What is the Python Global Interpreter Lock (GIL), how does it affect CPU-bound versus I/O-bound workloads, and how does FastAPI handle concurrency?",
+    "expected_answer": "The GIL in CPython ensures only one thread executes Python bytecode at a time, preventing parallel CPU execution across cores with threading for CPU-bound tasks (which should use multiprocessing or C extensions). However, threads and asyncio release/yield during I/O operations (network, DB, disk), making them effective for I/O-bound workloads. FastAPI uses ASGI and an asyncio event loop for async def routes, and runs synchronous def routes in an AnyIO threadpool so they do not block the event loop.",
+    "key_points": ["CPython bytecode lock", "CPU-bound multiprocessing", "I/O-bound asyncio", "ASGI event loop", "threadpool for sync routes"],
+    "explanation": "Critical for Python backend & microservice performance.",
+    "follow_up_questions": [
+      "What happens if you call a blocking synchronous library like requests.get() inside an async def FastAPI route?",
+      "How do Pydantic models provide automatic validation and serialization in FastAPI?"
+    ]
+  },
+  {
+    "role": "Python Developer",
+    "prep_track": "Coding",
+    "category": "Programming & Coding",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "Python Decorators",
+    "question_text": "Write or explain how a Python decorator works, including how to accept arguments and preserve the wrapped function's metadata.",
+    "expected_answer": "A decorator is a higher-order function that takes a function and returns a modified wrapper function using closure. Using @functools.wraps(func) copies __name__ and __doc__ metadata to the wrapper. To accept decorator arguments, add an outer factory function that accepts config parameters and returns the actual decorator.",
+    "key_points": ["higher-order function", "closure wrapper", "functools.wraps", "metadata preservation", "decorator factory"],
+    "explanation": "Evaluates Python metaprogramming fluency.",
+    "follow_up_questions": [
+      "How would you build a timing or retry decorator using this pattern?",
+      "How do class-based decorators implement __call__?"
+    ]
+  },
+  {
+    "role": "Data Analyst",
+    "prep_track": "Technical",
+    "category": "Database & SQL",
+    "difficulty": "Intermediate",
+    "company_tag": "Amazon",
+    "topic": "SQL",
+    "question_text": "Explain SQL window functions (ROW_NUMBER, RANK, DENSE_RANK) and how you would find the top 3 highest-paid employees in each department.",
+    "expected_answer": "Window functions perform calculations across a partition of rows without collapsing them into a single row like GROUP BY. ROW_NUMBER assigns unique sequential numbers (1,2,3,4), RANK leaves gaps on ties (1,1,3), and DENSE_RANK does not leave gaps on ties (1,1,2). To find top 3 per department, use a CTE with DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk and filter WHERE rnk <= 3.",
+    "key_points": ["OVER PARTITION BY", "does not collapse rows", "ROW_NUMBER vs RANK vs DENSE_RANK", "CTE filtering", "ties handling"],
+    "explanation": "Most commonly asked SQL analytics interview question.",
+    "follow_up_questions": [
+      "How do LEAD() and LAG() help compute month-over-month revenue growth?",
+      "What is the difference between a CTE and a subquery for readability and recursion?"
+    ]
+  },
+  {
+    "role": "Data Analyst",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Data Cleaning & Statistics",
+    "question_text": "When analyzing skewed data such as user income or order values, why is median often preferred over mean, and how do you handle missing values in a dataset?",
+    "expected_answer": "The mean is sensitive to extreme outliers and gets pulled toward the tail in skewed distributions, whereas the median represents the 50th percentile and stays robust against outliers. Missing values should first be investigated (MCAR, MAR, MNAR) and then handled via domain-appropriate strategies: dropping rows/columns only when minimal and safe, imputing with median/mode, group-based imputation, or adding a missingness indicator flag when missingness itself carries signal.",
+    "key_points": ["outlier sensitivity", "50th percentile median", "skewed distribution", "MCAR MAR MNAR", "imputation strategies"],
+    "explanation": "Tests statistical intuition and practical data hygiene.",
+    "follow_up_questions": [
+      "How does standard deviation relate to IQR when detecting outliers?",
+      "What risks arise if you impute missing values before splitting train and test sets?"
+    ]
+  },
+  {
+    "role": "Data Analyst",
+    "prep_track": "Technical",
+    "category": "Scenario-Based",
+    "difficulty": "Intermediate",
+    "company_tag": "Google",
+    "topic": "Product Analytics & A/B Testing",
+    "question_text": "A product dashboard shows daily signups dropped by 18% yesterday. Walk through how you would investigate and validate the root cause.",
+    "expected_answer": "First verify data pipeline integrity (ETL job failures, tracking script changes, duplicate/missing ingestion). Next segment the drop by platform (iOS, Android, web), geography, acquisition channel, and funnel step (landing vs form submit vs verification) to isolate whether it is localized. Check recent code deployments, marketing campaign pauses, or seasonality/holidays before communicating findings with quantified impact.",
+    "key_points": ["verify data integrity", "segment by dimensions", "funnel analysis", "deployments and external factors", "structured root cause"],
+    "explanation": "Core analytical problem-solving framework.",
+    "follow_up_questions": [
+      "How do you distinguish a real product regression from normal weekday/weekend seasonality?",
+      "What metrics would you pair with signup rate to detect low-quality traffic?"
+    ]
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Machine Learning Fundamentals",
+    "question_text": "Explain the bias-variance trade-off, how you diagnose overfitting versus underfitting, and concrete techniques to fix each.",
+    "expected_answer": "Bias is error from overly simplistic model assumptions (leading to underfitting: high training error and high validation error). Variance is sensitivity to noise in training data (leading to overfitting: low training error but high validation error). Fix underfitting with more expressive models, better features, or less regularization; fix overfitting with more training data, L1/L2 regularization, dropout, early stopping, pruning, or cross-validation.",
+    "key_points": ["high bias underfitting", "high variance overfitting", "train vs validation gap", "regularization L1 L2", "cross-validation", "more data or features"],
+    "explanation": "Fundamental ML diagnostic skill.",
+    "follow_up_questions": [
+      "Why does L1 regularization produce sparse feature weights while L2 shrinks weights smoothly?",
+      "How do Random Forests reduce variance while Gradient Boosting reduces bias?"
+    ]
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "prep_track": "Technical",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "company_tag": "Amazon",
+    "topic": "NLP & Evaluation Metrics",
+    "question_text": "Why is accuracy misleading for imbalanced classification (like fraud detection or job matching), and how do Precision, Recall, F1, and PR-AUC address it?",
+    "expected_answer": "On a 99:1 imbalanced dataset, predicting the negative class always gives 99% accuracy while missing 100% of positive cases. Precision measures TP/(TP+FP) (how reliable positive predictions are), Recall measures TP/(TP+FN) (how many true positives are caught), and F1 is their harmonic mean. PR-AUC focuses directly on minority class trade-offs across thresholds, making it more informative than ROC-AUC under severe class imbalance.",
+    "key_points": ["class imbalance trap", "Precision TP/(TP+FP)", "Recall TP/(TP+FN)", "harmonic mean F1", "PR-AUC vs ROC-AUC"],
+    "explanation": "Essential for evaluating real-world classifiers and ranking systems.",
+    "follow_up_questions": [
+      "When would you prioritize Recall over Precision in a medical or fraud system?",
+      "How does TF-IDF weighting improve cosine similarity in text/skill matching?"
+    ]
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "prep_track": "Technical",
+    "category": "Scenario-Based",
+    "difficulty": "Advanced",
+    "company_tag": "Google",
+    "topic": "MLOps & Model Drift",
+    "question_text": "You deployed a recommendation model that performed well offline, but online engagement drops after two months. What causes this and how do you monitor and fix it?",
+    "expected_answer": "Common causes include data/feature drift (input distribution shift), concept drift (user behavior or target relationship changes), training-serving skew (different feature computation offline vs online), or data leakage in offline evaluation. Mitigate by validating feature pipelines identically across train/serve, monitoring input distributions (PSI/KL divergence) and online business metrics, logging shadow predictions, and setting automated retraining pipelines with canary rollouts.",
+    "key_points": ["data drift", "concept drift", "training-serving skew", "data leakage", "monitoring PSI", "automated retraining canary"],
+    "explanation": "Tests production ML lifecycle maturity beyond notebooks.",
+    "follow_up_questions": [
+      "How would you design an A/B test or multi-armed bandit to validate the retrained model?",
+      "What is cold-start mitigation for new users or items?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Coding",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Arrays & Hash Tables",
+    "question_text": "Given an array of integers and a target sum, how do you find two indices whose values sum to the target in O(n) time instead of O(n^2)? Walk through edge cases.",
+    "expected_answer": "Use a Hash Map storing value -> index as you iterate once through the array. For each element x, compute complement = target - x. If complement exists in the hash map, return [map[complement], currentIndex]; otherwise store map[x] = currentIndex. This runs in O(n) time and O(n) space. Edge cases include negative numbers, duplicate values (checking map before inserting prevents using the same index twice), and arrays with fewer than two elements.",
+    "key_points": ["hash map complement", "O(n) time", "O(n) space", "single pass", "duplicate element handling", "edge cases"],
+    "explanation": "Evaluates algorithmic problem-solving, complexity analysis, and edge-case awareness.",
+    "follow_up_questions": [
+      "What if the input array is already sorted and you must achieve O(1) extra space?",
+      "How would you extend this approach to solve 3Sum?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Coding",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "company_tag": "Google",
+    "topic": "Trees & Graphs",
+    "question_text": "Compare Breadth-First Search (BFS) and Depth-First Search (DFS). Which would you use to find the shortest path in an unweighted graph versus detecting a cycle?",
+    "expected_answer": "BFS explores nodes level by level using a FIFO queue, guaranteeing the shortest path (minimum edge count) in an unweighted graph in O(V+E) time. DFS explores as deep as possible along each branch using recursion or an explicit stack, making it natural for topological sort, cycle detection (using recursion stack / visiting states in directed graphs), and connected components with O(V+E) time.",
+    "key_points": ["Queue for BFS", "Stack or recursion for DFS", "shortest path unweighted BFS", "O(V+E) complexity", "cycle detection states"],
+    "explanation": "Core graph traversal trade-off question.",
+    "follow_up_questions": [
+      "Why does BFS fail to guarantee shortest path if edges have different positive weights, and what algorithm replaces it?",
+      "What is the worst-case space complexity of BFS vs DFS on a balanced binary tree?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Coding",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "company_tag": "Amazon",
+    "topic": "Dynamic Programming & Caching",
+    "question_text": "How would you design and implement an LRU (Least Recently Used) Cache supporting O(1) time for both get(key) and put(key, value)?",
+    "expected_answer": "Combine a Hash Map and a Doubly Linked List. The Hash Map maps key -> doubly linked list node for O(1) lookup, while the Doubly Linked List maintains usage order (head = most recently used, tail = least recently used) allowing O(1) removal and insertion without shifting elements. On get(), move the accessed node to the head. On put(), insert at head or update and move to head, and if capacity is exceeded, evict the tail node and delete its key from the map.",
+    "key_points": ["Hash Map + Doubly Linked List", "O(1) get and put", "move to head", "evict tail", "dummy head tail pointers"],
+    "explanation": "Classic data structure synthesis interview problem.",
+    "follow_up_questions": [
+      "Why is a singly linked list insufficient for O(1) arbitrary node removal?",
+      "How would you make this LRU Cache thread-safe in a concurrent backend?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Technical",
+    "category": "Project-Based",
+    "difficulty": "Intermediate",
+    "company_tag": null,
+    "topic": "Software Architecture & Testing",
+    "question_text": "Tell me about the most technically challenging bug or architectural limitation you resolved in one of your projects.",
+    "expected_answer": "Explain the symptom and impact, how you reproduced and isolated the root cause systematically (logs, network trace, profiler, unit test), the exact technical fix implemented, trade-offs evaluated, and how you verified it did not regress.",
+    "key_points": ["symptom and context", "reproduction and isolation", "root cause", "concrete fix", "verification and tests"],
+    "explanation": "Assesses engineering debugging rigor and ownership.",
+    "follow_up_questions": [
+      "What automated test or monitoring did you add afterward to catch similar bugs earlier?",
+      "What would you do differently if you redesigned that module today?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "HR",
+    "category": "HR & Behavioral",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Behavioral (STAR)",
+    "question_text": "Tell me about a time you faced a tight deadline or conflicting priorities in a team project. How did you handle it?",
+    "expected_answer": "Use the STAR method (Situation, Task, Action, Result): clearly describe the project context and deadline pressure, your specific responsibility, concrete actions you took (prioritizing core MVP features, communicating scope early with teammates, breaking work into milestones), and the measurable outcome or lesson learned.",
+    "key_points": ["Situation", "Task", "Action", "Result", "prioritization", "communication", "measurable outcome"],
+    "explanation": "Tests structured communication, prioritization, and accountability.",
+    "follow_up_questions": [
+      "Looking back, what would you improve in how you planned that milestone?",
+      "How did your teammates respond to the scope adjustment?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "HR",
+    "category": "HR & Behavioral",
+    "difficulty": "Intermediate",
+    "company_tag": "Amazon",
+    "topic": "Collaboration & Conflict Resolution",
+    "question_text": "Describe a situation where you disagreed with a teammate or mentor on a technical decision. How did you resolve it?",
+    "expected_answer": "Follow the STAR framework: remain objective and respectful, listen to the other perspective, compare options using concrete criteria (performance, maintainability, deadline risk, small prototype/benchmark), align on a shared goal, and commit constructively once a decision was made.",
+    "key_points": ["objective data/criteria", "active listening", "respectful collaboration", "trade-off comparison", "resolution and result"],
+    "explanation": "Assesses teamwork, maturity, and ego-free engineering communication.",
+    "follow_up_questions": [
+      "What if your preferred approach was not chosen — how did you handle execution afterward?",
+      "How do you give constructive feedback during code reviews?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "HR",
+    "category": "HR & Behavioral",
+    "difficulty": "Beginner",
+    "company_tag": null,
+    "topic": "Career Motivation & Growth",
+    "question_text": "Why are you interested in this role, and how have your recent projects or learning prepared you to contribute quickly?",
+    "expected_answer": "Connect genuine interest in the role's engineering challenges with specific skills, projects, and measurable outcomes you have delivered. Highlight quick learning habits, ownership, and how the role aligns with your growth trajectory.",
+    "key_points": ["role alignment", "relevant skills/projects", "concrete examples", "learning mindset", "value you bring"],
+    "explanation": "Checks preparation, clarity of goals, and role fit.",
+    "follow_up_questions": [
+      "What technical skill are you currently prioritizing to strengthen over the next 3 months?",
+      "What kind of engineering team culture helps you do your best work?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Aptitude",
+    "category": "Aptitude & Reasoning",
+    "difficulty": "Beginner",
+    "company_tag": "TCS / Infosys",
+    "topic": "Quantitative Aptitude",
+    "question_text": "A backend service processes 120 requests per minute on 2 servers. How long will 5 identical servers take to process 1,500 requests assuming linear scaling?",
+    "expected_answer": "Rate per server = 120 / 2 = 60 requests per minute. Five servers process 5 * 60 = 300 requests per minute. Time required for 1,500 requests = 1500 / 300 = 5 minutes.",
+    "key_points": ["unit rate 60 req/min", "combined rate 300 req/min", "5 minutes", "linear scaling assumption"],
+    "explanation": "Tests unit-rate proportionality and clear step-by-step numerical reasoning.",
+    "follow_up_questions": [
+      "Why might real distributed servers scale sub-linearly instead of strictly linearly (Amdahl's Law)?",
+      "If 20% of requests take double time due to DB locks, how does throughput change?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Aptitude",
+    "category": "Aptitude & Reasoning",
+    "difficulty": "Intermediate",
+    "company_tag": "TCS / Infosys",
+    "topic": "Logical & Probability Reasoning",
+    "question_text": "You have two microservices A and B in series. Service A has 99% uptime and Service B has 98% uptime independently. What is the overall probability that a request succeeds across both services?",
+    "expected_answer": "Because the services are in series and independent, both must succeed for the request to succeed. P(success) = P(A) * P(B) = 0.99 * 0.98 = 0.9702, or 97.02% availability.",
+    "key_points": ["independent probabilities", "series multiplication", "0.99 * 0.98", "97.02%"],
+    "explanation": "Combines probability aptitude with real-world reliability engineering.",
+    "follow_up_questions": [
+      "How does adding a redundant active-active replica for Service B change overall availability?",
+      "What happens if failures are correlated (shared database) rather than independent?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Company-Specific",
+    "category": "Scenario-Based",
+    "difficulty": "Intermediate",
+    "company_tag": "Amazon",
+    "topic": "Ownership & Customer Obsession",
+    "question_text": "Amazon-style scenario: You discover a minor edge-case bug in your feature an hour before release that affects 2% of users, while stakeholders push to ship on schedule. What do you do?",
+    "expected_answer": "Assess the exact severity and blast radius (security, data loss vs cosmetic UI), communicate transparently with data to stakeholders immediately, propose concrete mitigation (feature flag, quick hotfix, or targeted rollback), and prioritize customer trust over blindly hitting an arbitrary deadline.",
+    "key_points": ["severity and blast radius", "transparent communication", "data-backed risk assessment", "feature flag or hotfix", "customer trust"],
+    "explanation": "Evaluates leadership principles: Ownership, Customer Obsession, and Bias for Action.",
+    "follow_up_questions": [
+      "If the bug were cosmetic vs causing silent data corruption, how would your recommendation differ?",
+      "How do feature flags and canary deployments reduce release risk?"
+    ]
+  },
+  {
+    "role": "Software Engineer",
+    "prep_track": "Company-Specific",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "company_tag": "Google",
+    "topic": "Algorithms & Ambiguity",
+    "question_text": "Google-style problem: How would you design an autocomplete search suggestion engine for 10 million queries, and what data structure enables fast prefix matching?",
+    "expected_answer": "Use a Trie (prefix tree) where each node stores top-K most frequent completions (precomputed) for O(L) lookup where L is prefix length, avoiding scanning all descendants at query time. Combine with debounced frontend requests, Redis/CDN caching for popular prefixes, and periodic offline batch aggregation (MapReduce/Spark) to update query frequencies cleanly.",
+    "key_points": ["Trie prefix tree", "top-K caching at nodes", "O(L) lookup", "debouncing and caching", "offline frequency updates"],
+    "explanation": "Tests ability to move from core data structures (Trie) to scalable system trade-offs.",
+    "follow_up_questions": [
+      "How would you handle typos or fuzzy matching in autocomplete?",
+      "How do you filter out offensive or stale queries from Trie suggestions?"
+    ]
+  }
+]

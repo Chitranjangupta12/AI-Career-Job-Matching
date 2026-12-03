@@ -24,6 +24,12 @@ import JobSearch from './pages/student/JobSearch';
 import JobDetails from './pages/student/JobDetails';
 import Applications from './pages/student/Applications';
 import SkillGap from './pages/student/SkillGap';
+import InterviewDashboard from './pages/student/InterviewDashboard';
+import InterviewPractice from './pages/student/InterviewPractice';
+import MockInterviewSetup from './pages/student/MockInterviewSetup';
+import LiveMockInterview from './pages/student/LiveMockInterview';
+import InterviewReport from './pages/student/InterviewReport';
+import InterviewHistory from './pages/student/InterviewHistory';
 
 // Recruiter Pages
 import RecruiterDashboard from './pages/recruiter/RecruiterDashboard';
@@ -71,6 +77,12 @@ const AppLayout = () => {
               <Route path="/student/jobs" element={<JobSearch />} />
               <Route path="/student/applications" element={<Applications />} />
               <Route path="/student/skill-gap" element={<SkillGap />} />
+              <Route path="/student/interview-prep" element={<InterviewDashboard />} />
+              <Route path="/student/interview-prep/practice" element={<InterviewPractice />} />
+              <Route path="/student/interview-prep/mock-setup" element={<MockInterviewSetup />} />
+              <Route path="/student/interview-prep/session/:id" element={<LiveMockInterview />} />
+              <Route path="/student/interview-prep/report/:id" element={<InterviewReport />} />
+              <Route path="/student/interview-prep/history" element={<InterviewHistory />} />
             </Route>
 
             {/* Recruiter Protected Routes */}

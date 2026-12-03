@@ -19,26 +19,58 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedCompany = companyName.trim();
+
+    if (trimmedName.length < 2) {
+      setError('Full name must be at least 2 characters.');
+      return;
+    }
+
+    if (role === 'recruiter' && !trimmedCompany) {
+      setError('Company / Organization Name is required for recruiters.');
+      return;
+    }
+
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters.');
+      return;
+    }
+
     setLoading(true);
 
     try {
       const payload = {
-        name,
-        email,
+        name: trimmedName,
+        email: trimmedEmail,
         password,
         role,
-        ...(role === 'recruiter' && { company_name: companyName }),
+        ...(role === 'recruiter' && { company_name: trimmedCompany }),
       };
 
       const res = await authAPI.register(payload);
-      const { user, token } = res.data.data;
+      const user = res.data?.data?.user;
+      const token = res.data?.data?.token;
+
+      if (!user || !token) {
+        throw new Error('Invalid registration response received from server.');
+      }
+
       login(user, token);
 
       if (user.role === 'student') navigate('/student/dashboard');
       else if (user.role === 'recruiter') navigate('/recruiter/dashboard');
       else navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed. Please try again.');
+      if (!err.response) {
+        setError(err.message && !err.message.includes('Network Error')
+          ? err.message
+          : 'Unable to reach the server. Please check your connection or try again later.');
+      } else {
+        setError(err.response?.data?.message || 'Registration failed. Please try again.');
+      }
     } finally {
       setLoading(false);
     }

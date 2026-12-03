@@ -4,6 +4,19 @@ const db = require('../config/db');
 const env = require('../config/env');
 const { successResponse, errorResponse } = require('../utils/responseHelper');
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DB_CONNECTION_ERROR_CODES = new Set([
+  'ENOTFOUND',
+  'ECONNREFUSED',
+  'ETIMEDOUT',
+  'ECONNRESET',
+  'EHOSTUNREACH',
+  '28P01',
+  '28000',
+  '3D000',
+  '57P03',
+]);
+
 const generateToken = (user) => {
   return jwt.sign(
     {
@@ -17,45 +30,106 @@ const generateToken = (user) => {
   );
 };
 
+const handleAuthDbError = (res, error, fallbackMessage) => {
+  const errCode = error?.code;
+  const errMsg = error?.message || '';
+  // Log only non-sensitive error code/message
+  console.error('Auth Error:', errCode || errMsg || 'Unknown error');
+
+  if (errCode === '23505') {
+    return errorResponse(res, 'An account with this email already exists.', 409);
+  }
+  if (errCode === '23502' || errCode === '23514' || errCode === '22001') {
+    return errorResponse(res, 'Invalid input data provided.', 400);
+  }
+  if (errCode === '42P01') {
+    return errorResponse(res, 'Database schema is not initialized. Please run database setup.', 503);
+  }
+  if (
+    DB_CONNECTION_ERROR_CODES.has(errCode) ||
+    /connection terminated|timeout|econnrefused|enotfound|does not support ssl/i.test(errMsg)
+  ) {
+    return errorResponse(res, 'Database service is temporarily unavailable. Please try again later.', 503);
+  }
+
+  return errorResponse(res, fallbackMessage, 500);
+};
+
 // Register
 exports.register = async (req, res) => {
+  let client;
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role, company_name } = req.body || {};
 
-    if (!name || !email || !password || !role) {
+    if (
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      typeof role !== 'string'
+    ) {
       return errorResponse(res, 'Name, email, password, and role are required.', 400);
     }
 
+    const trimmedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedRole = role.trim().toLowerCase();
+
+    if (trimmedName.length < 2 || trimmedName.length > 255) {
+      return errorResponse(res, 'Full name must be between 2 and 255 characters.', 400);
+    }
+
+    if (!EMAIL_REGEX.test(normalizedEmail) || normalizedEmail.length > 255) {
+      return errorResponse(res, 'Please provide a valid email address.', 400);
+    }
+
+    if (password.length < 6 || password.length > 128) {
+      return errorResponse(res, 'Password must be between 6 and 128 characters.', 400);
+    }
+
     const validRoles = ['student', 'recruiter'];
-    if (!validRoles.includes(role.toLowerCase())) {
+    if (!validRoles.includes(normalizedRole)) {
       return errorResponse(res, 'Invalid role. Must be student or recruiter.', 400);
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
+    let companyName = null;
+    if (normalizedRole === 'recruiter') {
+      const providedCompany = typeof company_name === 'string' ? company_name.trim() : '';
+      companyName = (providedCompany || `${trimmedName}'s Organization`).slice(0, 255);
+      if (companyName.length < 2) {
+        return errorResponse(res, 'Company name must be at least 2 characters.', 400);
+      }
+    }
 
-    // Check if user already exists
-    const existingUser = await db.query('SELECT id FROM users WHERE email = $1', [normalizedEmail]);
+    client = await db.getClient();
+    await client.query('BEGIN');
+
+    // Check if user already exists (case-insensitive)
+    const existingUser = await client.query(
+      'SELECT id FROM users WHERE LOWER(email) = $1',
+      [normalizedEmail]
+    );
     if (existingUser.rows.length > 0) {
+      await client.query('ROLLBACK');
       return errorResponse(res, 'An account with this email already exists.', 409);
     }
 
-    // Hash password
+    // Hash password with bcrypt
     const salt = await bcrypt.genSalt(10);
     const passwordHash = await bcrypt.hash(password, salt);
 
     // Insert user
-    const newUserRes = await db.query(
+    const newUserRes = await client.query(
       `INSERT INTO users (name, email, password_hash, role)
        VALUES ($1, $2, $3, $4)
        RETURNING id, name, email, role, created_at`,
-      [name.trim(), normalizedEmail, passwordHash, role.toLowerCase()]
+      [trimmedName, normalizedEmail, passwordHash, normalizedRole]
     );
 
     const user = newUserRes.rows[0];
 
-    // Create corresponding profile
+    // Create corresponding role-specific profile
     if (user.role === 'student') {
-      const studentProfileRes = await db.query(
+      const studentProfileRes = await client.query(
         `INSERT INTO student_profiles (user_id, headline)
          VALUES ($1, $2)
          RETURNING id`,
@@ -63,8 +137,7 @@ exports.register = async (req, res) => {
       );
       user.studentProfileId = studentProfileRes.rows[0].id;
     } else if (user.role === 'recruiter') {
-      const companyName = req.body.company_name || `${name}'s Organization`;
-      const recruiterProfileRes = await db.query(
+      const recruiterProfileRes = await client.query(
         `INSERT INTO recruiter_profiles (user_id, company_name)
          VALUES ($1, $2)
          RETURNING id, company_name`,
@@ -73,6 +146,8 @@ exports.register = async (req, res) => {
       user.recruiterProfileId = recruiterProfileRes.rows[0].id;
       user.companyName = recruiterProfileRes.rows[0].company_name;
     }
+
+    await client.query('COMMIT');
 
     const token = generateToken(user);
 
@@ -84,8 +159,11 @@ exports.register = async (req, res) => {
           name: user.name,
           email: user.email,
           role: user.role,
-          studentProfileId: user.studentProfileId,
-          recruiterProfileId: user.recruiterProfileId,
+          ...(user.studentProfileId && { studentProfileId: user.studentProfileId }),
+          ...(user.recruiterProfileId && {
+            recruiterProfileId: user.recruiterProfileId,
+            companyName: user.companyName,
+          }),
         },
         token,
       },
@@ -93,24 +171,34 @@ exports.register = async (req, res) => {
       201
     );
   } catch (error) {
-    console.error('Registration Error:', error);
-    return errorResponse(res, 'Internal server error during registration.', 500, error.message);
+    if (client) {
+      try {
+        await client.query('ROLLBACK');
+      } catch (rollbackErr) {
+        console.error('Rollback Error:', rollbackErr.message);
+      }
+    }
+    return handleAuthDbError(res, error, 'Internal server error during registration.');
+  } finally {
+    if (client) {
+      client.release();
+    }
   }
 };
 
 // Login
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return errorResponse(res, 'Email and password are required.', 400);
     }
 
     const normalizedEmail = email.trim().toLowerCase();
 
     const userRes = await db.query(
-      `SELECT id, name, email, password_hash, role, is_active FROM users WHERE email = $1`,
+      `SELECT id, name, email, password_hash, role, is_active FROM users WHERE LOWER(email) = $1`,
       [normalizedEmail]
     );
 
@@ -166,8 +254,7 @@ exports.login = async (req, res) => {
       'Login successful!'
     );
   } catch (error) {
-    console.error('Login Error:', error);
-    return errorResponse(res, 'Internal server error during login.', 500, error.message);
+    return handleAuthDbError(res, error, 'Internal server error during login.');
   }
 };
 
@@ -196,23 +283,26 @@ exports.getMe = async (req, res) => {
 
     return successResponse(res, { user }, 'User details fetched successfully.');
   } catch (error) {
-    console.error('GetMe Error:', error);
-    return errorResponse(res, 'Failed to fetch user profile.', 500, error.message);
+    return handleAuthDbError(res, error, 'Failed to fetch user profile.');
   }
 };
 
 // Admin Login (Secure Backend-Only Comparison)
 exports.adminLogin = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
       return errorResponse(res, 'Invalid email or password.', 401);
     }
 
     const normalizedEmail = email.trim().toLowerCase();
     const configAdminEmail = (env.ADMIN_EMAIL || '').trim().toLowerCase();
     const configAdminPassword = env.ADMIN_PASSWORD || '';
+
+    if (!configAdminEmail || !configAdminPassword) {
+      return errorResponse(res, 'Administrator authentication is not configured.', 503);
+    }
 
     // Verify credentials strictly against backend environment configuration
     const isEmailMatch = normalizedEmail === configAdminEmail;
@@ -264,8 +354,6 @@ exports.adminLogin = async (req, res) => {
       'Admin authentication successful!'
     );
   } catch (error) {
-    console.error('Admin Login Error:', error.message);
-    return errorResponse(res, 'Internal server error during authentication.', 500);
+    return handleAuthDbError(res, error, 'Internal server error during authentication.');
   }
 };
-

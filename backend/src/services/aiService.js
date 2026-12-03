@@ -1,6 +1,7 @@
 const axios = require('axios');
 const FormData = require('form-data');
 const fs = require('fs');
+const path = require('path');
 const env = require('../config/env');
 
 const AI_BASE_URL = env.AI_SERVICE_URL;
@@ -132,6 +133,100 @@ class AIService {
     } catch (error) {
       console.error('AI Service Error (getCareerRoles):', error.response?.data || error.message);
       throw new Error('Failed to retrieve career roles.');
+    }
+  }
+
+  _buildAIUnavailableError(error, fallbackMsg) {
+    const isOffline =
+      error.code === 'ECONNREFUSED' ||
+      error.code === 'ECONNABORTED' ||
+      error.code === 'ENOTFOUND' ||
+      error.code === 'ETIMEDOUT';
+    const msg = isOffline
+      ? `AI microservice at ${AI_BASE_URL} is currently unavailable. Please start the Python AI service to enable AI evaluation.`
+      : error.response?.data?.detail || error.message || fallbackMsg;
+    const err = new Error(msg);
+    err.isAIServiceUnavailable = isOffline;
+    return err;
+  }
+
+  async getInterviewAIStatus() {
+    try {
+      const response = await axios.get(`${AI_BASE_URL}/api/ai/interview/status`, { timeout: 6000 });
+      return response.data;
+    } catch (error) {
+      return {
+        mode: 'ai_service_unavailable',
+        llm_configured: false,
+        provider: 'unavailable',
+        notice: `Python AI microservice is unreachable at ${AI_BASE_URL}. Curated question bank browsing remains available, but AI mock evaluation requires the AI service.`,
+      };
+    }
+  }
+
+  async generateInterviewPlan(payload) {
+    try {
+      const response = await axios.post(`${AI_BASE_URL}/api/ai/interview/generate-plan`, payload, {
+        timeout: 25000,
+      });
+      return response.data;
+    } catch (error) {
+      throw this._buildAIUnavailableError(error, 'Failed to generate personalized interview plan.');
+    }
+  }
+
+  async evaluateInterviewAnswer(payload) {
+    try {
+      const response = await axios.post(`${AI_BASE_URL}/api/ai/interview/evaluate-answer`, payload, {
+        timeout: 25000,
+      });
+      return response.data;
+    } catch (error) {
+      throw this._buildAIUnavailableError(error, 'Failed to evaluate interview answer.');
+    }
+  }
+
+  async generateInterviewReport(payload) {
+    try {
+      const response = await axios.post(`${AI_BASE_URL}/api/ai/interview/generate-report`, payload, {
+        timeout: 20000,
+      });
+      return response.data;
+    } catch (error) {
+      throw this._buildAIUnavailableError(error, 'Failed to generate interview report.');
+    }
+  }
+
+  async generateInterviewRoadmap(payload) {
+    try {
+      const response = await axios.post(`${AI_BASE_URL}/api/ai/interview/roadmap`, payload, {
+        timeout: 15000,
+      });
+      return response.data;
+    } catch (error) {
+      throw this._buildAIUnavailableError(error, 'Failed to generate interview roadmap.');
+    }
+  }
+
+  async explainInterviewWord(payload) {
+    try {
+      const response = await axios.post(`${AI_BASE_URL}/api/ai/interview/explain-word`, payload, {
+        timeout: 15000,
+      });
+      return response.data;
+    } catch (error) {
+      throw this._buildAIUnavailableError(error, 'Failed to explain technical term.');
+    }
+  }
+
+  async getInterviewHint(payload) {
+    try {
+      const response = await axios.post(`${AI_BASE_URL}/api/ai/interview/hint`, payload, {
+        timeout: 15000,
+      });
+      return response.data;
+    } catch (error) {
+      throw this._buildAIUnavailableError(error, 'Failed to generate hint.');
     }
   }
 }

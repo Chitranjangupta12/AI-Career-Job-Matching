@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'https://ai-career-job-matching.onrender.com/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -102,6 +103,21 @@ export const adminAPI = {
   getApplications: () => api.get('/admin/applications'),
   toggleUserStatus: (userId) => api.patch(`/admin/users/${userId}/toggle-status`),
   deleteJob: (id) => api.delete(`/admin/jobs/${id}`),
+};
+
+export const interviewAPI = {
+  getDashboard: (params) => api.get('/interviews/dashboard', { params }),
+  getQuestions: (params) => api.get('/interviews/questions', { params }),
+  practiceQuestion: (questionId, data) => api.post(`/interviews/questions/${questionId}/practice`, data),
+  startSession: (data) => api.post('/interviews/start', data),
+  getSession: (id) => api.get(`/interviews/sessions/${id}`),
+  submitAnswer: (id, data) => api.post(`/interviews/${id}/answer`, data),
+  evaluateTurn: (id, data) => api.post(`/interviews/${id}/evaluate`, data),
+  completeSession: (id) => api.post(`/interviews/${id}/complete`),
+  getHistory: () => api.get('/interviews/history'),
+  getReport: (id) => api.get(`/interviews/${id}/report`),
+  explainWord: (data) => api.post('/interviews/explain-word', data),
+  requestHint: (id, data) => api.post(`/interviews/${id}/hint`, data),
 };
 
 export default api;

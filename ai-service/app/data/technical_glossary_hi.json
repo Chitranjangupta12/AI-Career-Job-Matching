@@ -1,0 +1,182 @@
+{
+  "scalability": {
+    "word": "Scalability",
+    "simple_english_meaning": "The ability of a software system or database to handle increasing users, requests, or data smoothly without breaking or becoming too slow.",
+    "hindi_meaning": "सिस्टम की वह क्षमता जिससे यूज़र्स या डेटा बढ़ने पर भी एप्लिकेशन सही और तेज़ गति से काम करता रहे।",
+    "hindi_explanation": "जब किसी ऐप पर अचानक 100 से 10,000 यूज़र्स आ जाएँ, तो बिना क्रैश हुए और बिना धीमे हुए काम करते रहने की ताकत को Scalability कहते हैं। इसे सर्वर बढ़ाने (Vertical Scaling) या कई सर्वर जोड़ने (Horizontal Scaling) से हासिल किया जाता है।",
+    "practical_example": "If your e-commerce website handles 500 users normally and still runs smoothly during a Diwali sale with 50,000 users, your system has good scalability.",
+    "pronunciation": "स्के-ले-बि-लि-टी (Skay-luh-bi-li-tee)",
+    "interview_usage": "\"How would you improve the scalability of your application if traffic grows 10x?\""
+  },
+  "asynchronous": {
+    "word": "Asynchronous",
+    "simple_english_meaning": "Executing tasks in the background without blocking the main program from handling other work while waiting for a response.",
+    "hindi_meaning": "बिना मुख्य काम को रोके बैकग्राउंड में किसी प्रक्रिया (जैसे API या फाइल पढ़ना) को पूरा करना।",
+    "hindi_explanation": "Programming में Asynchronous का मतलब है कि जब कोई धीमा काम (जैसे डेटाबेस से डेटा लाना या ईमेल भेजना) चल रहा हो, तो पूरा प्रोग्राम रुकता नहीं है, बल्कि बाकी यूज़र्स के काम चलते रहते हैं और काम पूरा होने पर रिजल्ट मिल जाता है।",
+    "practical_example": "In Node.js or React, using async/await to fetch API data lets the UI stay responsive instead of freezing the screen.",
+    "pronunciation": "ए-सिं-क्र-नस (Ay-sing-kruh-nuhs)",
+    "interview_usage": "\"Explain how asynchronous programming works in JavaScript using Promises and async/await.\""
+  },
+  "abstraction": {
+    "word": "Abstraction",
+    "simple_english_meaning": "Hiding complex internal implementation details and exposing only the essential features or interface to the user or developer.",
+    "hindi_meaning": "जटिल अंदरूनी कोड को छुपाकर केवल ज़रूरी और आसान इंटरफ़ेस दिखाना।",
+    "hindi_explanation": "OOP (Object-Oriented Programming) में Abstraction का मतलब है 'क्या करना है' यह दिखाना, लेकिन 'अंदर कैसे हो रहा है' उसे छुपाना। जैसे कार चलाते समय आप केवल स्टीयरिंग और पैडल इस्तेमाल करते हैं, इंजन की अंदरूनी मशीनरी नहीं देखते।",
+    "practical_example": "Calling array.sort() or an API service method like authAPI.login() without needing to know all low-level HTTP or sorting steps inside.",
+    "pronunciation": "ऐब-स्ट्रैक-शन (Ab-strak-shuhn)",
+    "interview_usage": "\"How does abstraction differ from encapsulation in Object-Oriented Programming?\""
+  },
+  "encapsulation": {
+    "word": "Encapsulation",
+    "simple_english_meaning": "Bundling data (variables) and methods that operate on that data inside a single class or unit while restricting direct outside access.",
+    "hindi_meaning": "डेटा और उससे जुड़े फ़ंक्शन को एक यूनिट (क्लास) में बंद रखना और डेटा को अनधिकृत बदलाव से सुरक्षित करना।",
+    "hindi_explanation": "Encapsulation में हम क्लास के ज़रूरी वेरिएबल्स को private रखते हैं ताकि बाहर से कोई उन्हें गलत वैल्यू न दे सके, और उन्हें बदलने या पढ़ने के लिए सुरक्षित getter/setter मेथड देते हैं।",
+    "practical_example": "Keeping a BankAccount balance private and allowing changes only through validated deposit() and withdraw() methods.",
+    "pronunciation": "इन-कैप-स्यु-ले-शन (In-kap-syoo-lay-shuhn)",
+    "interview_usage": "\"Give a real-world backend example of how you applied encapsulation in Java or Python.\""
+  },
+  "deployment": {
+    "word": "Deployment",
+    "simple_english_meaning": "The process of packaging, configuring, and publishing an application to a live server or cloud platform so users can access it.",
+    "hindi_meaning": "अपने कोड और एप्लिकेशन को लाइव सर्वर या क्लाउड (जैसे Render या Vercel) पर यूज़र्स के लिए उपलब्ध कराना।",
+    "hindi_explanation": "लोकल लैपटॉप पर कोड लिखने और टेस्ट करने के बाद जब हम उसे इंटरनेट पर किसी सर्वर पर डालते हैं ताकि असली यूज़र्स वेबसाइट या API चला सकें, तो इस प्रक्रिया को Deployment कहते हैं।",
+    "practical_example": "Deploying a React frontend on Vercel and connecting it to an Express backend hosted on Render with PostgreSQL.",
+    "pronunciation": "डि-प्लॉय-मेंट (Di-ploy-muhnt)",
+    "interview_usage": "\"Walk me through your deployment pipeline and how you manage environment variables safely.\""
+  },
+  "optimization": {
+    "word": "Optimization",
+    "simple_english_meaning": "Improving code, database queries, or system design so the application uses less time, memory, CPU, or network bandwidth.",
+    "hindi_meaning": "कोड या डेटाबेस को बेहतर बनाकर ऐप की स्पीड बढ़ाना और मेमोरी या सर्वर लोड कम करना।",
+    "hindi_explanation": "Optimization का मतलब है प्रोग्राम को कम समय और कम संसाधनों में ज़्यादा तेज़ बनाना। जैसे किसी धीमी SQL क्वेरी में Index जोड़कर उसे 2 सेकंड से 10 मिलीसेकंड में लाना।",
+    "practical_example": "Replacing an O(n^2) nested loop with an O(n) Hash Map or adding React code-splitting to reduce initial page load time.",
+    "pronunciation": "ऑप-टि-माइ-ज़े-शन (Op-tuh-my-zay-shuhn)",
+    "interview_usage": "\"Tell me about a slow query or performance optimization you performed in your project.\""
+  },
+  "authentication": {
+    "word": "Authentication",
+    "simple_english_meaning": "Verifying who a user is—typically using email/password, OTP, or tokens—before granting access to an account.",
+    "hindi_meaning": "यह जांचना और सत्यापित करना कि लॉगिन करने वाला व्यक्ति वास्तव में वही यूज़र है।",
+    "hindi_explanation": "Authentication का अर्थ है 'पहचान की पुष्टि करना'। जब आप ईमेल और पासवर्ड डालकर लॉगिन करते हैं और सर्वर bcrypt से पासवर्ड जांचकर JWT टोकन देता है, तो यह Authentication है। (किस चीज़ की अनुमति है, वह Authorization कहलाता है।)",
+    "practical_example": "Checking a user's hashed password with bcrypt and issuing a signed JWT token during login.",
+    "pronunciation": "ऑ-थेन-टि-के-शन (Aw-then-ti-kay-shuhn)",
+    "interview_usage": "\"What is the difference between authentication and authorization in a REST API?\""
+  },
+  "middleware": {
+    "word": "Middleware",
+    "simple_english_meaning": "Functions that run between an incoming HTTP request and the final route handler to inspect, modify, log, or authorize the request.",
+    "hindi_meaning": "वह कोड जो रिक्वेस्ट आने और मुख्य फ़ंक्शन चलने के बीच में सुरक्षा, लॉगिंग या डेटा जांचने का काम करता है।",
+    "hindi_explanation": "Express.js में Middleware एक सुरक्षा गार्ड या फ़िल्टर की तरह होता है। हर API रिक्वेस्ट रूट हैंडलर तक पहुँचने से पहले Middleware से गुज़रती है—जैसे JWT टोकन चेक करना या फ़ाइल अपलोड प्रोसेस करना।",
+    "practical_example": "Using authenticateToken middleware before protected routes so unauthenticated requests are blocked with 401.",
+    "pronunciation": "मि-डल-वे-यर (Mid-uhl-wair)",
+    "interview_usage": "\"How does Express error-handling middleware differ from regular middleware?\""
+  },
+  "latency": {
+    "word": "Latency",
+    "simple_english_meaning": "The delay or time taken for a single request or data packet to travel from the client to the server and return a response.",
+    "hindi_meaning": "एक रिक्वेस्ट भेजने से लेकर उसका पहला जवाब (Response) मिलने के बीच लगने वाला समय या देरी।",
+    "hindi_explanation": "सॉफ्टवेयर में Latency जितनी कम हो, सिस्टम उतना तेज़ महसूस होता है। अगर कोई API जवाब देने में 800ms लेती है, तो उसकी Latency ज़्यादा है। कैशिंग (Redis) और CDN से Latency कम की जाती है।",
+    "practical_example": "Adding a Redis cache reduced API response latency from 450ms to 25ms.",
+    "pronunciation": "ले-टन-सी (Lay-tuhn-see)",
+    "interview_usage": "\"What causes high API latency and how can you diagnose whether it is network, code, or database bound?\""
+  },
+  "concurrency": {
+    "word": "Concurrency",
+    "simple_english_meaning": "Handling multiple tasks or user requests during overlapping time periods by switching or scheduling work efficiently.",
+    "hindi_meaning": "एक ही समय अंतराल में कई कामों या यूज़र रिक्वेस्ट को कुशलता से संभालने की क्षमता।",
+    "hindi_explanation": "Concurrency का मतलब है एक साथ कई कामों की प्रगति संभालना (जैसे एक वेटर कई टेबल्स के ऑर्डर ले रहा है), जबकि Parallelism का मतलब है कई CPU कोर पर एक ही पल में काम चलाना।",
+    "practical_example": "FastAPI using asyncio to handle thousands of concurrent database/network I/O requests without blocking.",
+    "pronunciation": "कन-क-रन-सी (Kuhn-kur-uhn-see)",
+    "interview_usage": "\"How do you prevent race conditions under high concurrency when updating shared database balances?\""
+  },
+  "idempotency": {
+    "word": "Idempotency",
+    "simple_english_meaning": "A property where performing the same API request multiple times produces the exact same result as performing it once.",
+    "hindi_meaning": "ऐसा नियम जहाँ एक ही रिक्वेस्ट को बार-बार भेजने पर भी सिस्टम का परिणाम एक जैसा ही रहता है, डुप्लिकेट गड़बड़ी नहीं होती।",
+    "hindi_explanation": "पेमेंट या अपडेट API में Idempotency बहुत ज़रूरी होती है। अगर नेटवर्क धीमा होने पर यूज़र दो बार क्लिक कर दे, तो PUT या DELETE जैसी Idempotent रिक्वेस्ट डेटा को दो बार खराब नहीं करती।",
+    "practical_example": "Sending PUT /profile with the same payload twice leaves the profile in the exact same state, unlike POST which might create two orders.",
+    "pronunciation": "आइ-डेम-पो-टन-सी (Eye-dem-puh-tuhn-see)",
+    "interview_usage": "\"Why are GET, PUT, and DELETE considered idempotent while POST is generally not?\""
+  },
+  "indexing": {
+    "word": "Indexing",
+    "simple_english_meaning": "Creating a sorted lookup data structure (like a B-Tree) on database columns so searches run much faster without scanning every row.",
+    "hindi_meaning": "डेटाबेस कॉलम पर एक विशेष सूची (Index) बनाना ताकि पूरा टेबल पढ़े बिना डेटा तुरंत मिल जाए।",
+    "hindi_explanation": "जैसे किताब के पीछे Index पेज देखकर आप सही पेज नंबर तुरंत खोल लेते हैं, वैसे ही PostgreSQL में Indexing से SELECT क्वेरी बहुत तेज़ हो जाती है। हालांकि ज़्यादा Index डालने से INSERT/UPDATE थोड़ा धीमा हो सकता है।",
+    "practical_example": "Adding an index on users(email) lets login lookup find the user in O(log N) instead of scanning millions of rows.",
+    "pronunciation": "इन-डेक्स-इंग (In-dek-sing)",
+    "interview_usage": "\"When can adding too many indexes hurt database write performance?\""
+  },
+  "transaction": {
+    "word": "Transaction",
+    "simple_english_meaning": "A group of database operations executed as a single all-or-nothing unit so partial failures never corrupt data.",
+    "hindi_meaning": "डेटाबेस के कई कामों का एक ऐसा समूह जो या तो पूरा सफल होता है या गलती होने पर पूरा वापस (Rollback) हो जाता है।",
+    "hindi_explanation": "अगर यूज़र रजिस्ट्रेशन में user बन जाए लेकिन उसका profile बनाते समय एरर आ जाए, तो Transaction (BEGIN/COMMIT/ROLLBACK) पूरे बदलाव को रद्द करके डेटा को सुरक्षित रखता है।",
+    "practical_example": "Using BEGIN, INSERT user, INSERT profile, and COMMIT in PostgreSQL so an account never exists without its profile.",
+    "pronunciation": "ट्रान्स-ऐक-शन (Tran-zak-shuhn)",
+    "interview_usage": "\"Explain ACID properties and when you would wrap queries in a database transaction.\""
+  },
+  "bottleneck": {
+    "word": "Bottleneck",
+    "simple_english_meaning": "The slowest component or step in a system that limits the overall speed and capacity of the entire application.",
+    "hindi_meaning": "सिस्टम का वह सबसे धीमा हिस्सा जिसकी वजह से पूरे एप्लिकेशन की स्पीड रुक जाती है।",
+    "hindi_explanation": "जैसे बोतल का संकरा मुँह पानी निकलने की रफ़्तार रोक देता है, वैसे ही कोड में कोई एक धीमी SQL क्वेरी या सिंगल-थ्रेड लूप पूरे सर्वर को धीमा कर सकता है। इसे Bottleneck कहते हैं।",
+    "practical_example": "Identifying with EXPLAIN ANALYZE that an unindexed JOIN query was the bottleneck causing API timeouts.",
+    "pronunciation": "बॉ-टल-नेक (Bot-uhl-nek)",
+    "interview_usage": "\"What bottleneck did you encounter in your project and how did you resolve it?\""
+  },
+  "trade-off": {
+    "word": "Trade-off",
+    "simple_english_meaning": "A balanced engineering decision where gaining one benefit (like speed) requires accepting a cost in another area (like memory or complexity).",
+    "hindi_meaning": "एक फायदा पाने के लिए दूसरी चीज़ से समझौता करने का तकनीकी निर्णय (जैसे स्पीड के लिए ज़्यादा मेमोरी खर्च करना)।",
+    "hindi_explanation": "सॉफ्टवेयर इंजीनियरिंग में हर डिज़ाइन के फायदे और नुकसान होते हैं। इंटरव्यू में Trade-off का मतलब है यह समझाना कि आपने एक तकनीक को क्यों चुना और उसकी क्या कीमत चुकानी पड़ी।",
+    "practical_example": "Using Redis caching improves read latency (benefit), at the trade-off of managing cache invalidation and extra memory.",
+    "pronunciation": "ट्रेड-ऑफ (Trayd-awf)",
+    "interview_usage": "\"What architectural trade-offs did you consider when choosing SQL vs NoSQL?\""
+  },
+  "caching": {
+    "word": "Caching",
+    "simple_english_meaning": "Storing frequently accessed data in fast temporary memory (like Redis or browser memory) to serve future requests rapidly.",
+    "hindi_meaning": "बार-बार इस्तेमाल होने वाले डेटा को तेज़ मेमोरी (जैसे Redis) में अस्थायी रूप से सेव रखना ताकि हर बार डेटाबेस पर लोड न पड़े।",
+    "hindi_explanation": "अगर 1000 यूज़र्स एक ही जॉब लिस्ट देख रहे हैं, तो हर बार PostgreSQL से पूछने के बजाय उसे Redis कैश से तुरंत दे देना Caching कहलाता है।",
+    "practical_example": "Caching popular search results for 5 minutes in Redis to cut database CPU usage by 70%.",
+    "pronunciation": "कै-शिंग (Kash-ing)",
+    "interview_usage": "\"How do you handle cache invalidation when underlying database records are updated?\""
+  },
+  "immutability": {
+    "word": "Immutability",
+    "simple_english_meaning": "An object or state whose value cannot be modified directly after creation; updates create a new copy instead.",
+    "hindi_meaning": "डेटा को सीधे न बदलकर बदलाव के लिए हमेशा एक नई कॉपी बनाने का सिद्धांत।",
+    "hindi_explanation": "React state या Java String में Immutability का मतलब है कि पुराने डेटा को सीधे बदलना मना है, बल्कि नया ऑब्जेक्ट या ऐरे बनाकर अपडेट किया जाता है जिससे बग कम होते हैं और React बदलाव आसानी से पहचान लेता है।",
+    "practical_example": "Updating React state with setItems([...items, newItem]) instead of items.push(newItem).",
+    "pronunciation": "इम-म्यू-टे-बि-लि-टी (Im-yoo-tuh-bi-li-tee)",
+    "interview_usage": "\"Why does React require immutable state updates instead of mutating state directly?\""
+  },
+  "polymorphism": {
+    "word": "Polymorphism",
+    "simple_english_meaning": "Allowing objects of different classes to respond to the same method or interface in their own specific ways.",
+    "hindi_meaning": "एक ही नाम के मेथड या इंटरफ़ेस का अलग-अलग क्लास के अनुसार अलग व्यवहार करना।",
+    "hindi_explanation": "OOP में Polymorphism का अर्थ है 'एक रूप, अनेक काम'। जैसे `pay()` मेथड UPI के लिए अलग काम करेगा और CreditCard के लिए अलग, लेकिन दोनों एक ही `PaymentMethod` इंटरफ़ेस इस्तेमाल करेंगे।",
+    "practical_example": "Method overriding in Java/Python where subclasses override a parent calculateBonus() method.",
+    "pronunciation": "पॉ-ली-मॉर-फ़ि-ज़्म (Pol-ee-mor-fi-zuhm)",
+    "interview_usage": "\"Explain compile-time versus runtime polymorphism with a practical example.\""
+  },
+  "prioritization": {
+    "word": "Prioritization",
+    "simple_english_meaning": "Deciding the order of tasks based on urgency, user impact, and technical dependencies when time or resources are limited.",
+    "hindi_meaning": "सीमित समय में प्रभाव और ज़रूरत के हिसाब से तय करना कि कौन सा काम पहले किया जाए।",
+    "hindi_explanation": "HR और प्रोजेक्ट इंटरव्यू में Prioritization का मतलब है यह दिखाना कि जब कई काम एक साथ आएँ, तो आपने बिना घबराए सबसे ज़रूरी फीचर या बग को पहले क्यों चुना।",
+    "practical_example": "Fixing a login crash before polishing minor UI colors during a release deadline.",
+    "pronunciation": "प्राय-ऑ-रि-टाइ-ज़े-शन (Pry-or-uh-ty-zay-shuhn)",
+    "interview_usage": "\"Tell me about a time you had competing deadlines and how you handled prioritization.\""
+  },
+  "stakeholder": {
+    "word": "Stakeholder",
+    "simple_english_meaning": "Any person or group affected by or involved in a project's outcome, such as product managers, clients, users, or team leads.",
+    "hindi_meaning": "प्रोजेक्ट या प्रोडक्ट के फैसले से जुड़ा या प्रभावित होने वाला कोई भी व्यक्ति (जैसे क्लाइंट, मैनेजर, यूज़र या टीम)।",
+    "hindi_explanation": "HR और कॉर्पोरेट इंटरव्यू में Stakeholder का मतलब आपके प्रोजेक्ट से जुड़े जिम्मेदार लोग (Product Manager, Client, या Mentor) होते हैं, जिन्हें समय पर सही जानकारी देना ज़रूरी होता है।",
+    "practical_example": "Updating product stakeholders immediately with data when a critical bug risks delaying a release.",
+    "pronunciation": "स्टेक-होल्ड-र (Stayk-hohl-der)",
+    "interview_usage": "\"How do you communicate technical risks or delays to non-technical stakeholders?\""
+  }
+}

@@ -14,13 +14,24 @@ const applicationRoutes = require('./routes/applicationRoutes');
 const resumeRoutes = require('./routes/resumeRoutes');
 const careerRoutes = require('./routes/careerRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const interviewRoutes = require('./routes/interviewRoutes');
 
 const app = express();
 
 // Middlewares
+const allowedOrigins = (env.CORS_ORIGIN || '*')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
@@ -41,11 +52,12 @@ app.get('/api/health', async (req, res) => {
       db_time: dbCheck.rows[0].current_time,
     });
   } catch (error) {
+    console.error('Health check DB error:', error.code || error.message);
     res.status(500).json({
       status: 'error',
       service: 'AI Career Guidance & Job Matching Backend API',
       database: 'disconnected',
-      error: error.message,
+      ...(env.NODE_ENV !== 'production' && { error: error.code || error.message }),
     });
   }
 });
@@ -59,6 +71,7 @@ app.use('/api/applications', applicationRoutes);
 app.use('/api/resumes', resumeRoutes);
 app.use('/api/careers', careerRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/interviews', interviewRoutes);
 
 // 404 Handler for undefined API routes
 app.use('/api/*', (req, res) => {

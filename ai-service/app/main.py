@@ -1,14 +1,14 @@
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import resume_router, matching_router, career_router, skill_gap_router
+from app.routers import resume_router, matching_router, career_router, skill_gap_router, interview_router
 from app.services.skill_normalizer import skill_normalizer
 from app.services.career_recommender import career_recommender
 
 app = FastAPI(
     title="AI Career Guidance & Job Matching Engine",
-    description="Python FastAPI NLP microservice for resume extraction, skill normalization, explainable job matching (60/20/10/10), career recommendation, and skill gap analysis.",
-    version="1.0.0"
+    description="Python FastAPI NLP microservice for resume extraction, skill normalization, explainable job matching (60/20/10/10), career recommendation, skill gap analysis, and AI mock interviewing.",
+    version="1.1.0"
 )
 
 # Enable CORS
@@ -25,6 +25,7 @@ app.include_router(resume_router.router)
 app.include_router(matching_router.router)
 app.include_router(career_router.router)
 app.include_router(skill_gap_router.router)
+app.include_router(interview_router.router)
 
 
 @app.get("/api/ai/health")

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { studentAPI, careerAPI, jobAPI, applicationAPI } from '../../services/api';
-import { Compass, Sparkles, FileText, Briefcase, Layers, TrendingUp, ArrowRight, UserCheck } from 'lucide-react';
+import { Compass, Sparkles, FileText, Briefcase, Layers, TrendingUp, ArrowRight, UserCheck, Mic } from 'lucide-react';
 import JobCard from '../../components/JobCard';
 import SkillBadge from '../../components/SkillBadge';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -61,6 +61,10 @@ const StudentDashboard = () => {
           <Link to="/student/resume" className="btn btn-primary" style={{ background: '#4f46e5' }}>
             <FileText size={16} />
             <span>Upload Resume</span>
+          </Link>
+          <Link to="/student/interview-prep" className="btn btn-secondary" style={{ background: 'rgba(255,255,255,0.15)', color: 'white', borderColor: 'transparent' }}>
+            <Mic size={16} />
+            <span>Interview Prep</span>
           </Link>
           <Link to="/student/career-recommendations" className="btn btn-secondary" style={{ background: 'rgba(255,255,255,0.15)', color: 'white', borderColor: 'transparent' }}>
             <Compass size={16} />
